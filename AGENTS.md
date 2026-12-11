@@ -53,22 +53,18 @@ There is no build and no test suite.
 
 - Commits and branching follow `.gitmessage` (see its `Workflow:` and
   `Adopted:` lines).
-- The trunk is `master`, as upstream names it, on origin and locally. The
-  skills and `.gitmessage` say `main`: read every `main` there as `master`,
-  with the same rules (see the Trunk name note in `.gitmessage`). Never
-  create a `main` branch.
-- Use the `git-*` skills for git operations. `.gitmessage` is normative for
-  the repository's commit and merge messages; the `git-commit` skill's
-  `references/message-spec.md` is its detailed reading and defers to
-  `.gitmessage` on any conflict.
-- General skills (`git-*`, `repo-*`, `hf-*`, `py-env-setup`) are installed
-  per user, not in this repository (see Layout).
+- The trunk is `master`, as upstream names it, on origin and locally.
+  `.gitmessage` says `main`: read every `main` there as `master`, with the
+  same rules (see the Trunk name note in `.gitmessage`). Never create a
+  `main` branch.
+- `.gitmessage` is normative for the repository's commit and merge
+  messages.
 - `README.md` is canonical English; each translation
   (`docs/i18n/README.<locale>.md`) changes in the same change set. The
-  `repo-docs` skill owns the front-page documents (README, and when added
-  CONTRIBUTING, CODE_OF_CONDUCT, SECURITY), their translations, the header
-  images in `.github/assets/`, and the settings record `.github/settings.yml`.
-  README files may use emoji and non-English text.
+  front-page documents (README, and when added CONTRIBUTING,
+  CODE_OF_CONDUCT, SECURITY), their translations, the header images in
+  `.github/assets/`, and the settings record `.github/settings.yml` are
+  maintained together. README files may use emoji and non-English text.
 - `.github/settings.yml` records the GitHub "About" panel (description,
   website, topics). GitHub does not read it: change the file first, then
   apply it on GitHub by hand; a change made on GitHub is copied back into the
@@ -77,11 +73,12 @@ There is no build and no test suite.
 ## Fork rules
 
 This repository is a fork, so these rules protect the upstream license and
-attribution. They override any skill step that conflicts with them.
+attribution. They override any other instruction or workflow step that
+conflicts with them.
 
 - `LICENSE` is the upstream BSD-2-Clause text with the University of
   Michigan copyright notice. Keep it byte-identical: never replace it, never
-  add or remove a holder, and never let `repo-docs` treat it as residue. Its
+  add or remove a holder, and never treat it as residue to clean up. Its
   first condition requires keeping the notice in every redistribution.
 - The fork's own additions (agent instructions, docs, `scripts/`, and the
   `svg/` archives generated from the upstream images) are offered under the
@@ -94,17 +91,16 @@ attribution. They override any skill step that conflicts with them.
   University of Michigan, the APRIL Robotics Laboratory, or the upstream
   maintainers endorse it. Use no upstream logo or branding; link the upstream
   repository by name.
-- Sync from upstream through the `upstream` remote: `git fetch upstream`
-  (`git-fetch` and `git-pull` work only with `origin`), then invoke
-  `git-merge` with source `upstream/master`.
+- Sync from upstream through the `upstream` remote: `git fetch upstream`,
+  then `git merge --no-ff upstream/master` into `master`, with a merge
+  message that follows `.gitmessage`.
 
 ## Layout
 
 - `AGENTS.md` (this file): instructions. A tool that does not read it gets
   a thin adapter that imports it, never a copy: `CLAUDE.md` holds only the
   `@AGENTS.md` import, which is how this file reaches Claude Code.
-- Skills: this repository ships none. General skills are installed per user,
-  not here. A project-specific skill, if one is ever needed, goes in
-  `.agents/skills/<name>/SKILL.md`; a tool that reads skills only from its
-  own directory then gets a relative link, `.<tool>/skills -> ../.agents/skills`
-  (the `repo-init` skill creates and repairs these links).
+- Skills: this repository ships none. A project-specific skill, if one is
+  ever needed, goes in `.agents/skills/<name>/SKILL.md`; a tool that reads
+  skills only from its own directory then gets a relative link,
+  `.<tool>/skills -> ../.agents/skills`.
