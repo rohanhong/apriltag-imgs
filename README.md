@@ -8,7 +8,7 @@
 
 <h1>🏷️ AprilTag-imgs (fork)</h1>
 
-<p><b>Every AprilTag 3 tag as PNG and SVG, with instructions and skills for AI coding agents</b></p>
+<p><b>Every AprilTag 3 tag as PNG and SVG, with instructions for AI coding agents</b></p>
 
 <p>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/rohanhong/apriltag-imgs"></a>
@@ -16,7 +16,6 @@
   <a href="https://github.com/rohanhong/apriltag-imgs/commits/master"><img alt="Last commit" src="https://img.shields.io/github/last-commit/rohanhong/apriltag-imgs"></a>
   <a href="https://github.com/rohanhong/apriltag-imgs/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rohanhong/apriltag-imgs?style=flat"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
-  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-open%20format-8250df"></a>
 </p>
 
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
@@ -34,10 +33,10 @@ Images of all tags from all the pre-generated
 [AprilTag 3](https://github.com/AprilRobotics/apriltag) families. You can
 generate your own layouts or images of tags with
 [AprilTag-generation](https://github.com/AprilRobotics/apriltag-generation).
-This fork adds one tool-neutral set of agent instructions (`AGENTS.md`) and
-skills (`.agents/skills`), so any AI coding agent can work in the repository
-with the same rules. It also ships every tag as SVG, packed per family in
-`svg/` and built by `scripts/tags_to_svg.py`.
+This fork adds one tool-neutral set of agent instructions (`AGENTS.md`), so
+any AI coding agent can work in the repository with the same rules. It also
+ships every tag as SVG, packed per family in `svg/` and built by
+`scripts/tags_to_svg.py`.
 
 ## ✨ Highlights
 
@@ -47,8 +46,9 @@ with the same rules. It also ships every tag as SVG, packed per family in
   physical size.
 - 🗜️ **Every tag as SVG**: `svg/<Family>.tar.gz` holds all 159,428 tags as
   SVGs at 2 mm per tag pixel, about 17 MiB in total.
-- 🤖 **Agent-ready**: `AGENTS.md` and 15 skills for git, docs, and setup
-  work, with Claude Code adapters included.
+- 🤖 **Agent-ready**: `AGENTS.md` holds the project facts, commands, and
+  fork rules for any AI coding agent, and `CLAUDE.md` imports it for Claude
+  Code.
 - 🛡️ **Upstream intact**: images, script, and BSD-2-Clause license are
   unchanged, and the fork syncs from upstream by a plain merge.
 
@@ -120,25 +120,16 @@ git sparse-checkout set tag36h11
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | Agent instructions: project facts, commands, conventions, and the fork rules |
-| `.agents/skills/` | The skills below, in the open Agent Skills format |
-| `CLAUDE.md`, `.claude/skills` | Claude Code adapters: an `@AGENTS.md` import and a link to `.agents/skills` |
+| `CLAUDE.md` | Claude Code adapter: a single `@AGENTS.md` import |
 | `.gitmessage` | Commit format and workflow (`trunk-solo`, branch naming Variant C) |
-| `.gitattributes`, `.gitignore` | Line endings, binary markers, and ignore rules |
+| `.gitattributes`, `.gitignore` | Line endings, binary markers, archive excludes, and ignore rules |
 | `.github/settings.yml` | Record of the GitHub About panel; GitHub does not read it, so apply changes by hand |
 
-| Group | Skills | What they do |
-|---|---|---|
-| 🌿 Git | `git-branch-create` `git-commit` `git-fetch` `git-pull` `git-merge` `git-push` `git-tag` `git-branch-delete` | Branch, commit, sync, merge, publish, and tag per `.gitmessage` |
-| 🏗️ Setup | `repo-init` `repo-docs` `py-env-setup` | Check the git setup, keep the README current, create a conda env |
-| 🤗 HF Hub | `hf-setup` `hf-upload` `hf-download` | Host large artifacts with pinned, verified revisions |
-
-The skills stop for your confirmation before anything that is hard to undo.
-They need git 2.22 or later and a POSIX shell (Git Bash on Windows).
-
-> [!IMPORTANT]
-> On Windows, `.claude/skills` is a symbolic link. Enable Developer Mode and
-> run `git config --global core.symlinks true` before cloning; otherwise
-> Claude Code finds no skills. `AGENTS.md` (Layout) has the repair steps.
+The repository ships no skills. `AGENTS.md` names general skills (`git-*`
+for git work, `repo-docs` for these documents) that an agent uses when they
+are installed per user; without them, follow `.gitmessage` and `AGENTS.md`
+directly. Release archives and GitHub's ZIP download leave out this agent
+and git metadata.
 
 ## 🔄 Syncing with Upstream
 
@@ -151,17 +142,14 @@ git merge upstream/master   # or run the git-merge skill with source upstream/ma
 ```
 
 Upstream is in maintenance mode and accepts no pull requests that add new
-functionality. The agent tooling comes from the maintainer's own repository
-template; to update it, replace `.agents/skills/` with the template's newer
-copy and review the diff.
+functionality.
 
 ## 📚 Documentation
 
 | Topic | Where |
 |---|---|
-| Agent instructions, fork rules, layout, skill authoring | [`AGENTS.md`](AGENTS.md) |
+| Agent instructions, fork rules, layout | [`AGENTS.md`](AGENTS.md) |
 | Commit format, workflow variants, branch naming, tags | [`.gitmessage`](.gitmessage) |
-| Each skill's procedure and rules | [`.agents/skills/<name>/SKILL.md`](.agents/skills) |
 | SVG converter options | `python3 tag_to_svg.py --help` |
 | Batch SVG converter options | `python3 scripts/tags_to_svg.py --help` |
 
@@ -177,14 +165,14 @@ requests about this fork's additions are welcome here; commit messages follow
 - [AprilTag](https://github.com/AprilRobotics/apriltag): the detection library.
 - [AprilTag-generation](https://github.com/AprilRobotics/apriltag-generation): generate custom layouts and tag images.
 - [AprilTag project page](https://april.eecs.umich.edu/software/apriltag): background and papers.
-- [AGENTS.md](https://agents.md) and [Agent Skills](https://agentskills.io): the open formats for agent instructions and skills.
+- [AGENTS.md](https://agents.md): the open format for agent instructions.
 
 ## ⚖️ Legal
 
 - **License**: [BSD 2-Clause](LICENSE), Copyright (c) 2013-2016, The Regents
   of The University of Michigan. The fork's additions (agent instructions,
-  skills, docs, the batch SVG script, and the SVG archives) are offered
-  under the same terms.
+  docs, the batch SVG script, and the SVG archives) are offered under the
+  same terms.
 - **Affiliation**: an unofficial fork. Upstream names appear only to identify
   the original project and imply no endorsement.
 

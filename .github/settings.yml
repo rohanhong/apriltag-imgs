@@ -11,8 +11,8 @@ repository:
   # At most 350 characters. Mirrors the README tagline.
   description: >-
     Unofficial fork of AprilRobotics/apriltag-imgs that adds SVG versions of
-    every tag and AI agent instructions and skills to the pre-generated
-    AprilTag 3 tag images.
+    every tag and AI agent instructions to the pre-generated AprilTag 3 tag
+    images.
 
   # Project website; empty when there is none.
   homepage: ""
@@ -20,8 +20,7 @@ repository:
   # Comma-separated, at most 20. Each topic: lowercase letters, digits,
   # and hyphens, starting with a letter or digit, at most 50 characters.
   topics: >-
-    apriltag, fiducial-markers, computer-vision, robotics, svg, agent-skills,
-    claude-code
+    apriltag, fiducial-markers, computer-vision, robotics, svg, claude-code
 
   # This repository is not a template for others to copy.
   is_template: false
