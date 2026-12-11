@@ -125,11 +125,8 @@ git sparse-checkout set tag36h11
 | `.gitattributes`, `.gitignore` | Line endings, binary markers, archive excludes, and ignore rules |
 | `.github/settings.yml` | Record of the GitHub About panel; GitHub does not read it, so apply changes by hand |
 
-The repository ships no skills. `AGENTS.md` names general skills (`git-*`
-for git work, `repo-docs` for these documents) that an agent uses when they
-are installed per user; without them, follow `.gitmessage` and `AGENTS.md`
-directly. Release archives and GitHub's ZIP download leave out this agent
-and git metadata.
+Release archives and GitHub's ZIP download leave out this agent and git
+metadata.
 
 ## 🔄 Syncing with Upstream
 
@@ -138,7 +135,7 @@ The `upstream` remote points at the original repository:
 ```bash
 git remote add upstream https://github.com/AprilRobotics/apriltag-imgs.git   # once
 git fetch upstream
-git merge upstream/master   # or run the git-merge skill with source upstream/master
+git merge --no-ff upstream/master
 ```
 
 Upstream is in maintenance mode and accepts no pull requests that add new

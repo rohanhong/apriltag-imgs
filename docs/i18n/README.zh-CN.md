@@ -99,7 +99,7 @@ git sparse-checkout set tag36h11
 | `.gitattributes`、`.gitignore` | 换行符、二进制标记、归档排除和忽略规则 |
 | `.github/settings.yml` | GitHub About 面板的记录；GitHub 不读取该文件，修改后需手动应用 |
 
-本仓库不附带任何技能。`AGENTS.md` 提到的通用技能（用于 git 操作的 `git-*`，以及用于维护这些文档的 `repo-docs`）在按用户安装后即可由智能体使用；未安装时，请直接遵循 `.gitmessage` 和 `AGENTS.md`。发布归档和 GitHub 的 ZIP 下载不包含这些智能体与 git 元数据。
+发布归档和 GitHub 的 ZIP 下载不包含这些智能体与 git 元数据。
 
 ## 🔄 与上游同步
 
@@ -108,7 +108,7 @@ git sparse-checkout set tag36h11
 ```bash
 git remote add upstream https://github.com/AprilRobotics/apriltag-imgs.git   # once
 git fetch upstream
-git merge upstream/master   # or run the git-merge skill with source upstream/master
+git merge --no-ff upstream/master
 ```
 
 上游处于维护模式，不接受新增功能的拉取请求。
